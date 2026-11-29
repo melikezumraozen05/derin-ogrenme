@@ -37,5 +37,17 @@ Kod sonuclar.csv ve confusion_matrix.png üretir.
 ## Sonuçların yorumlanması
 Recall yükselirse kaçırılan pozitiflerin oranı azalır. Specificity yükselirse yanlış pozitif oranı düşer. F1, precision ve recall dengesini gösterir. AUC yüksekliği sıralama başarısını gösterir. K-fold daha kapsamlı bir değerlendirme sağlar ancak otomatik olarak daha yüksek performans anlamına gelmez. Deneysel sonuçlar çalıştırılmadan hangi modelin en iyi olduğu söylenemez.
 
-## Durum
-Kod hazırlanmıştır. TensorFlow çalıştırma ortamı bulunmadığından gerçek deney çıktıları henüz üretilmemiştir; sayısal sonuçlar uydurulmamıştır. Çalıştırma sonrası CSV ve grafik eklenmelidir. Bu çalışma eğitim amaçlıdır, klinik tanı aracı değildir.
+## Gerçek deney sonuçları (Google Colab, 29.11.2026)
+
+| Deney | F1 | AUC | Precision | Specificity | Recall |
+|---|---:|---:|---:|---:|---:|
+| Referans | 0.8010 | 0.9771 | 0.9731 | 0.9983 | 0.6806 |
+| Drop first False | 0.7919 | 0.9765 | 0.9669 | 0.9979 | 0.6706 |
+| 5 Fold | 0.7968 | 0.9759 | 0.9829 | 0.9989 | 0.6699 |
+| No scaler | 0.5291 | 0.9626 | 0.9935 | 0.9998 | 0.3606 |
+| Softmax | 0.8032 | 0.9770 | 0.9724 | 0.9982 | 0.6841 |
+| MSE | 0.8004 | 0.9751 | 0.9812 | 0.9988 | 0.6759 |
+
+Referans model 543 pozitif örneği kaçırdı. Drop first=False ile bu sayı 560 oldu; tüm kategorilerin tutulması bu çalıştırmada avantaj sağlamadı. 5-fold tüm 100.000 örnek için test dışı tahmin üretir; diğer deneylerde test seti 20.000 örnektir. Bu nedenle ham sayılar değil oranlar kıyaslanmalıdır. Ölçeklendirme kaldırıldığında 1087 pozitif kaçırıldı ve recall %36,06'ya geriledi. Yüksek precision tek başına yeterli değildir. Softmax en yüksek F1 ve recall değerini verdi, fakat referansla farkı küçüktür. MSE referansa yakın F1 verdi, AUC biraz düştü. Tek çalıştırma ile küçük farkların istatistiksel anlamlı olduğu ileri sürülemez. Veri setinde pozitif oranı %8,5 olduğundan accuracy tek başına yanıltıcı olabilir.
+
+Ham sonuçlar: [sonuclar.csv](sonuclar.csv). Kod confusion_matrix.png dosyasını da üretmektedir. Bu çalışma eğitim amaçlıdır, klinik tanı aracı değildir.
