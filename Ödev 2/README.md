@@ -1,4 +1,8 @@
-# Ödev 2 – Diyabet Tahmini için Derin Öğrenme (DNN)
+# Ödev 2 · Diyabet tahmini için derin öğrenme
+
+[Python kodu](odev2.py) · [Deney sonuçları](sonuclar.csv)
+
+![Altı deneyin F1 ve duyarlılık karşılaştırması, referans modelin karışıklık matrisi](deney_karsilastirmasi.png)
 
 ## Amaç
 Dersin deep1.py örneğindeki beş değişikliğin sınıflandırma performansına etkisini incelemek. Her deney referans modelle ayrı ayrı karşılaştırılır.

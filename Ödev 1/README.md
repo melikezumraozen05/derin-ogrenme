@@ -1,15 +1,23 @@
-# Ödev 1 — Keras Regresyon
+# Ödev 1 · Keras ile regresyon ve meta-parametre analizi
 
-Melike Zümra Özen • 363426821
+Keras ağı, giriş değerinden y = 1 + sin(πp/4) fonksiyonunu öğrenir. Altı deney grubunda bir ayar değiştirilir. Her grupta en düşük MSE veren ayar bir sonraki grupta kullanılır. Eğitimde 201 örnek, 300 epoch, batch size 201 ve seed 21 kullanılmıştır. MSE ve R² eğitim verisi üzerinde hesaplanmıştır.
 
-Bu, önceki `ikili_siniflandirici.py` ödevinden ayrı bir regresyon çalışmasıdır. Eski ödev korunmuştur.
+- [Python kodu](melike_regresyon_odev1.py)
+- [Ödev raporu](%C3%B6dev1_rapor_melike.docx)
+- [Rapordaki 25 deneyin sonuç tablosu](sonuclar/rapor_sonuclari.csv)
 
-- `melike_regresyon_odev1.py`: 25 deneyi yapan Keras/PyTorch Python kodu.
-- `sonuclar/melike_odev1_sonuclar.csv`: Gerçek 25 deneyin sonuçları.
-- `rapor_melike_metni.md`: Son Word belgesinin tabloları ve yorumlarının metin önizlemesi.
-- `requirements.txt`: Python gereksinimleri.
+## Deney grafikleri
 
-**Önemli:** Son gönderilen `ödev1_rapor_melike(1).docx` dosyasının aslı henüz buraya yüklenmemiştir. Word dosyasındaki grafiklerin ve sayfa düzeninin korunması için özgün DOCX ayrıca yüklenmelidir; bu metin önizlemesi Word tesliminin yerine geçmez.
+Aşağıdaki grafikler Word raporundan alınmıştır. Her grafik ilgili grubun en düşük MSE değerini veren ayarını gösterir. Dördüncü ve beşinci deney için raporda aynı grafik kullanılmıştır.
+
+| Karşılaştırılan ayar | En düşük MSE veren değer | Grafik |
+| --- | --- | --- |
+| Aktivasyon fonksiyonu | Hiperbolik tanjant | [Grafiği aç](grafikler/aktivasyon.png) |
+| Öğrenme oranı | 0,1 | [Grafiği aç](grafikler/ogrenme_orani.png) |
+| Optimizer | Adam | [Grafiği aç](grafikler/optimizer.png) |
+| Başlangıç dağılımı | Normal | [Grafiği aç](grafikler/baslangic_dagilimi_ve_katman_sayisi.png) |
+| Gizli katman sayısı | 1 | [Grafiği aç](grafikler/baslangic_dagilimi_ve_katman_sayisi.png) |
+| Gizli nöron sayısı | 5 | [Grafiği aç](grafikler/noron_sayisi.png) |
 
 ## Çalıştırma
 
@@ -18,6 +26,4 @@ pip install -r requirements.txt
 python melike_regresyon_odev1.py
 ```
 
-21 seed, 300 epoch, 201 örnek, batch size=201. Her tabloda en düşük MSE veren ayar sonraki tabloya aktarılır. Çıktılar `sonuclar/` ve `grafikler/` altına üretilir.
-
-**Not:** Öğretmenin yönergesindeki `y=1+sin(pi*y/4)` formülü, giriş `p` olduğundan programda `y=1+sin(pi*p/4)` olarak yorumlanmıştır. Hocadan doğrulanmalıdır. MSE ve R² ayrı bir test kümesinde değil, eğitim verisi üzerinde ölçülmüştür.
+Kod yeni çalıştırmanın sonuçlarını `sonuclar/` ve `grafikler/` altına yazar. Rapordan aktarılan CSV ayrı bir dosya olarak saklanır. Ödev yönergesindeki hedef formülünde geçen `y`, kodda giriş değişkeni `p` olarak yorumlanmıştır.

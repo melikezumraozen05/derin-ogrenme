@@ -1,84 +1,12 @@
-# Derin Öğrenme — İkili Sınıflandırıcı
+# Derin Öğrenme
 
-Bu ödev, hiçbir kütüphane kullanmadan iki girdiyi 0 veya 1 olarak sınıflandıran tek nöronlu bir perceptron örneğidir. Çok katmanlı bir derin öğrenme modeli değildir; sinir ağlarına giriş için hazırlanmıştır.
+Marmara Üniversitesi Derin Öğrenme dersi çalışmaları. Her ödevin kodu, raporu veya deney sonucu ilgili bağlantıda yer alıyor.
 
-## Çalıştırma
-
-Python 3 yeterlidir. Ek paket kurmaya gerek yoktur.
-
-Windows'ta dosyanın bulunduğu klasörde terminal açıp çalıştırın:
-
-```powershell
-py ikili_siniflandirici.py
-```
-
-Diğer sistemlerde:
-
-```bash
-python3 ikili_siniflandirici.py
-```
-
-## Ne öğreniyor?
-
-Örnek veri olarak AND işlemi seçilmiştir. Her satır `(x1, x2, hedef)` biçimindedir. `hedef`, modelin öğrenmesi gereken doğru cevaptır.
-
-| x1 | x2 | Hedef |
+| Çalışma | Ne incelendi? | Kod ve sonuçlar |
 | --- | --- | --- |
-| 0 | 0 | 0 |
-| 0 | 1 | 0 |
-| 1 | 0 | 0 |
-| 1 | 1 | 1 |
-
-Yalnızca iki girdi de 1 olduğunda cevap 1 olur.
-
-## Denklem ve tahmin
-
-```text
-z = w1 * x1 + w2 * x2 + b
-```
-
-- `w1` ve `w2`: Girdilerin ağırlıkları. Başlangıçta elle seçilen `0.3` ve `-0.2` değerleri kullanılır; rastgele sayı üreten bir kütüphane yoktur.
-- `b`: Bias. Karar sınırının yerini değiştiren, eğitim sırasında güncellenen ek değerdir. Başlangıç değeri `0.1` olur.
-- `z >= 0` ise tahmin 1; aksi durumda tahmin 0 olur.
-- `ogrenme_orani = 0.1`: Her güncellemenin büyüklüğünü belirler.
-
-## Eğitim döngüsü nasıl çalışıyor?
-
-1. Model, mevcut ağırlıklarla dört örneğin de cevabını tahmin eder.
-2. Her örnek için `fark = hedef - tahmin` hesaplanır. Doğru tahminde fark 0 olur.
-3. `dw1`, `dw2` ve `db` değişkenleri, dört örneğin önerdiği düzeltmeleri toplar.
-4. Dört örnek bitince bu düzeltmelerin ortalaması, öğrenme oranıyla çarpılarak ağırlıklara ve bias'a eklenir. Böylece güncelleme bütün batch için birlikte yapılır.
-5. Güncel ağırlıklarla veriler tekrar değerlendirilir. Mutlak farklar toplanarak toplam hata bulunur.
-6. Toplam hata 0 değilse yeni bir epoch başlar; 0 olduğunda eğitim durur.
-
-Mutlak değer kullanıldığı için +1 ve -1 hataları birbirini götürmez. Bu veride toplam hata, yanlış sınıflandırılan örnek sayısıdır. Hata her epoch'ta azalmak zorunda değildir.
-
-## Batch size ve epoch size varsayımı
-
-```python
-batch_size = epoch_size = len(veriler)
-```
-
-Bu ödevde `batch_size` birlikte işlenen örnek sayısı, `epoch_size` ise bir epoch'ta işlenen örnek sayısı olarak tanımlanmıştır. İkisi de 4'tür. Her epoch, dört örneğin tamamını kapsar ve bir batch içerir.
-
-Toplam epoch sayısı ayrı bir kavramdır: `epoch` sayacı, hata sıfıra ulaşana kadar artar. Hocanın “epoch size” ile sabit toplam epoch sayısını kastetmesi durumunda bu yorumun teyit edilmesi gerekir. Sabit dört epoch'ta durmak ile hata sıfırlanana kadar devam etmek, her başlangıç değeri için aynı sonucu vermez.
-
-Sıfırlanan değer `z` denkleminin çıktısı değildir; toplam sınıflandırma hatasıdır. Hocanın verdiği özel bir denklem veya veri seti varsa örnek ona göre uyarlanmalıdır.
-
-## Doğrulanan sonuç
-
-Verilen başlangıç değerleriyle kod 19. epoch'ta toplam hata 0'a ulaşmıştır:
-
-```text
-Epoch 19: toplam hata = 0
-0, 0 -> 0 (hedef: 0)
-0, 1 -> 0 (hedef: 0)
-1, 0 -> 0 (hedef: 0)
-1, 1 -> 1 (hedef: 1)
-```
-
-Başlangıç ağırlıkları değiştirilirse gereken epoch sayısı değişebilir. Bu örnek AND verisi içindir. Tek bir doğrusal karar sınırıyla ayrılamayan XOR gibi verilerde bu model sıfır hataya ulaşamaz; mevcut durma koşulu böyle bir veri için sonsuza kadar devam edebilir.
-
-## Kısa sözlü anlatım
-
-“Modelim iki girdiyi alıp ağırlıklarıyla çarpıyor ve bias ekliyor. Çıkan değerin işaretine göre 0 veya 1 tahmini yapıyor. Dört örneğin hatalarını biriktirip ağırlıkları birlikte güncelliyor. Bütün örnekler doğru sınıflandırılana kadar eğitim devam ediyor. Hiçbir kütüphane kullanmadım; başlangıç ağırlıklarını elle belirledim.”
+| Perceptron | Tek nöronla AND işleminin öğrenilmesi | [Anlatım](perceptron.md) · [Python kodu](ikili_siniflandirici.py) |
+| Regresyon ve meta-parametre analizi (Ödev 1) | Sinüs fonksiyonunu öğrenen ağda altı eğitim ve mimari ayarının karşılaştırılması | [Ödev ve grafikler](%C3%96dev%201) · [25 deney sonucu](%C3%96dev%201/sonuclar/rapor_sonuclari.csv) |
+| Diyabet tahmini (Ödev 2) | Referans sinir ağıyla beş değişikliğin F1 ve duyarlılık üzerinden karşılaştırılması | [Ödev ve grafik](%C3%96dev%202) · [Sonuç tablosu](%C3%96dev%202/sonuclar.csv) |
+| IMDb duygu analizi (Ödev 3) | Film yorumlarının olumlu veya olumsuz olarak sınıflandırılması, epoch ve batch size karşılaştırması | [Ödev özeti](%C3%96dev%203) · [Notebook](%C3%96dev%203/IMDb_Puan_Tahmini.ipynb) |
+| IMDb dropout ve NVIDIA Jetson TX2 | İzinli aktarılan laboratuvar çalışmasında dropout ile aşırı öğrenmenin incelenmesi | [Çalışma ve grafikler](IMDB%20Duygu%20Analizi%20%E2%80%94%20Dropout%20ile%20A%C5%9F%C4%B1r%C4%B1%20%C3%96%C4%9Frenmeyi%20Azaltma%20(NVIDIA%20Jetson%20TX2)) |
+| Karaciğer hastalığı sınıflandırması | Sinir ağı, Lojistik Regresyon ve Random Forest karşılaştırması | [Çalışma](Karaci%C4%9Fer%20Hastal%C4%B1%C4%9F%C4%B1%20S%C4%B1n%C4%B1fland%C4%B1rmas%C4%B1) · [Notebook](Karaci%C4%9Fer%20Hastal%C4%B1%C4%9F%C4%B1%20S%C4%B1n%C4%B1fland%C4%B1rmas%C4%B1/karaciger_siniflandirma.ipynb) |

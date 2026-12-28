@@ -1,0 +1,26 @@
+Deney,Parametre değeri,MSE,RMSE,R²,Süre (sn)
+Aktivasyon fonksiyonu,Lineer,0.007430,0.086195,0.98521,2.41
+Aktivasyon fonksiyonu,Sigmoid,0.000261,0.016147,0.99948,2.54
+Aktivasyon fonksiyonu,Hiperbolik Tanjant,0.000232,0.015223,0.99954,2.58
+Aktivasyon fonksiyonu,ReLU,0.001281,0.035787,0.99745,2.46
+Aktivasyon fonksiyonu,LeakyReLU,0.002338,0.048356,0.99535,2.51
+Aktivasyon fonksiyonu,ELU,0.003241,0.056931,0.99355,2.56
+Aktivasyon fonksiyonu,SiLU,0.005833,0.076373,0.98839,2.54
+Öğrenme oranı,0.1,0.000232,0.015223,0.99954,2.43
+Öğrenme oranı,0.01,0.005775,0.075996,0.98851,2.53
+Öğrenme oranı,0.001,0.795210,0.891746,-0.58255,2.47
+Optimizer,SGD,0.000232,0.015223,0.99954,2.55
+Optimizer,RMSProp,0.010236,0.101173,0.97963,2.70
+Optimizer,ADAM,0.000094,0.009720,0.99981,4.27
+Başlangıç dağılımı,normal,0.000094,0.009720,0.99981,2.71
+Başlangıç dağılımı,uniform,0.000097,0.009851,0.99981,2.92
+Gizli katman sayısı,1,0.000094,0.009720,0.99981,2.69
+Gizli katman sayısı,2,0.000109,0.010449,0.99978,3.17
+Gizli katman sayısı,5,0.001048,0.032376,0.99791,4.76
+Gizli katman sayısı,10,0.502488,0.708864,0.00000,7.33
+Gizli katman sayısı,20,0.502488,0.708864,0.00000,14.52
+Gizli nöron sayısı,2,0.000094,0.009720,0.99981,2.72
+Gizli nöron sayısı,5,0.000090,0.009474,0.99982,3.12
+Gizli nöron sayısı,10,0.000136,0.011656,0.99973,3.30
+Gizli nöron sayısı,20,0.000103,0.010150,0.99979,2.88
+Gizli nöron sayısı,50,0.002053,0.045310,0.99591,3.23
